@@ -205,8 +205,19 @@ def m_pnn(ctx, job):
     params = [p for n, p in model.named_parameters() if not n.startswith("net.c1.")]
     job.extra(params_total=D.n_params(model), params_trainable=sum(p.numel() for p in params))
     D.train_loop(ctx, job, model, ds, a.epochs, a.lr, params=params)
-    keep1 = copy.deepcopy(model.net.c1.state_dict())       # PreciseBN resets every BN: restore frozen column 1
-    ctx.precise_bn(model, D.Filter(full, keep=None))
+    # PreciseBN resets every BN it finds. Column 1 must keep its statistics WHILE column 2 is re-estimated (column 2
+    # sees column-1 features through the laterals), so column-1 BNs are hidden from it (track_running_stats=False;
+    # in eval mode they still use their stored statistics). v1 restored column 1 only afterwards -> column-2 BN
+    # statistics were estimated on broken laterals (new-class mAP50 0.023, fixed 2026-12-16).
+    keep1 = copy.deepcopy(model.net.c1.state_dict())
+    c1_bns = [m for m in model.net.c1.modules() if isinstance(m, nn.modules.batchnorm._BatchNorm)]
+    for m in c1_bns:
+        m.track_running_stats = False
+    try:
+        ctx.precise_bn(model, D.Filter(full, keep=None))
+    finally:
+        for m in c1_bns:
+            m.track_running_stats = True
     model.net.c1.load_state_dict(keep1)
     D.save(job, model, method="pnn")
     res = ctx.evaluate(model, tag="PNN merged")
