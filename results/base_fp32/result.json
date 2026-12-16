@@ -1,0 +1,51 @@
+{
+  "model": "base_fp32",
+  "group": "OPT",
+  "stage": "S-train",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.5776358528553862,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.05
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-14 08:56:43",
+  "extra": {
+    "method": "base",
+    "args": {
+      "method": "base",
+      "name": "base_fp32",
+      "epochs": 30,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "params": 14434489,
+    "train_min": 49.3,
+    "sec_per_epoch": 98.6,
+    "recall": 0.700522167452568,
+    "peak_vram_gb": 0.84,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 7.827937740211685,
+  "last10_loss": 0.9084747382973243,
+  "steps": 61440,
+  "gpu_h": 0.827,
+  "end": "2026-12-14 09:46:21"
+}

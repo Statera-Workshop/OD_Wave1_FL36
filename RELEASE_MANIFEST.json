@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "base_fp32.pth",
+      "run": "base_fp32",
+      "sha256": "86056a06553b84a9da1d7d8b1060bec62535a20f2049ba1b00d695cc5d3d1033",
+      "bytes": 57833574
+    }
+  ]
+}
