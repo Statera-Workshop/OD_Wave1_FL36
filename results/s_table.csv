@@ -156,3 +156,78 @@ p2x_dann_s780,CL,S-train,fail(below_min),0.0 < 0.05,7.3139,0.9102,mAP50_FL36C,0.
 wm_plan_s780,WM,S-run,pass,,,,goal_success,0.3,0.011,2026-12-17
 p2x_pnn_s780,CL,S-train,pass,,13.781,1.4405,mAP50_FL36_36cls,0.2548,0.792,2026-12-17
 p2x_shared_s780,HET,S-train,pass,,8.0665,0.619,mAP50_FL36_36cls,0.6253,0.934,2026-12-17
+base_fp32_e140,OPT,S-train,fail(exit_137),exit_137,,,mAP50_FL36_36cls,,,2026-12-18
+vfm_radio_224,VFM,S-infer,pass,,,,kNN20_FL36crops,0.878,0.005,2026-12-18
+depth_moge_v2,DEPTH,S-infer,blocked(install_or_load),install_or_load,,,delta1_medscaled_KITTI5k,,0.057,2026-12-18
+het_concurrent_v2,HET,S-run,pass,,,,measurement_ok,1.0,0.028,2026-12-18
+het_schedule_v2,HET,S-run,pass,,,,measurement_ok,1.0,0.034,2026-12-18
+vlm_spatialvlm_v2,VLM,S-infer,pass,,,,left_right_acc_FL36,0.7952,0.368,2026-12-18
+vlm_gemma3_v2,VLM,S-infer,fail(ValueError),ValueError,,,exist_acc_FL36,,0.373,2026-12-18
+p2x_dann_v2,CL,S-train,pass,,7.8511,0.907,mAP50_FL36C,0.099,1.348,2026-12-18
+agent7b_plan,AGENT,S-run,fail(below_min),0.025 < 0.135,,,task_success,0.025,0.558,2026-12-18
+agent7b_code,AGENT,S-run,fail(parse_rate 0.78 < 0.8),parse_rate 0.78 < 0.8,,,task_success,0.0,0.015,2026-12-18
+agent7b_saycan,AGENT,S-run,fail(oom),oom,,,task_success,,0.004,2026-12-18
+agent7b_monologue,AGENT,S-run,fail(below_min),0.075 < 0.135,,,task_success,0.075,0.036,2026-12-18
+agent7b_hier,AGENT,S-run,pass,,,,task_success,0.275,0.01,2026-12-18
+agent7b_multi,AGENT,S-run,fail(below_min),0.0 < 0.135,,,task_success,0.0,0.04,2026-12-18
+p2x_dann_v2_s778,CL,S-train,pass,,7.9028,0.9205,mAP50_FL36C,0.1232,1.362,2026-12-18
+p2x_dann_v2_s779,CL,S-train,pass,,7.513,0.8853,mAP50_FL36C,0.3287,1.361,2026-12-18
+p2x_dann_v2_s780,CL,S-train,pass,,7.378,0.928,mAP50_FL36C,0.2381,1.363,2026-12-18
+base_fp32_s781,OPT,S-train,pass,,7.7598,0.8525,mAP50_FL36_36cls,0.6395,0.861,2026-12-18
+amp_fp16_s781,OPT,S-train,pass,,8.1735,0.9,mAP50_FL36_36cls,0.5982,0.599,2026-12-18
+student_s781,OPT,S-train,pass,,7.6487,0.8816,mAP50_FL36_36cls,0.6537,0.69,2026-12-18
+kd_res10_s781,OPT,S-train,pass,,13.0892,1.636,mAP50_FL36_36cls,0.5634,0.899,2026-12-18
+dynscale_ms_s781,OPT,S-train,pass,,6.3765,0.9538,mAP50@608,0.5474,0.658,2026-12-18
+dr_rand_s781,CL,S-train,pass,,7.7766,0.9284,mAP50_FL36_36cls,0.5959,0.867,2026-12-18
+cl_a_fashion_s781,CL,S-train,pass,,36.9197,1.0652,mAP50_old10,0.4341,0.565,2026-12-18
+cl_b_ft_s781,CL,S-train,pass,,2.3784,0.933,mAP50_FL36_36cls,0.4384,0.569,2026-12-18
+cl_b_ewc_s781,CL,S-train,pass,,2.4775,1.1125,mAP50_FL36_36cls,0.4206,0.65,2026-12-18
+cl_b_lwf_s781,CL,S-train,pass,,3.5791,1.909,mAP50_FL36_36cls,0.4637,0.7,2026-12-19
+cl_b_er_s781,CL,S-train,pass,,2.3849,0.9416,mAP50_FL36_36cls,0.474,0.568,2026-12-19
+p2x_pnn_s781,CL,S-train,pass,,13.8466,1.3439,mAP50_FL36_36cls,0.3559,0.779,2026-12-19
+p2x_shared_s781,HET,S-train,pass,,8.5549,0.6129,mAP50_FL36_36cls,0.6201,0.918,2026-12-19
+seg_fastscnn_s781,SEG,S-train,pass,,0.3163,0.0827,mIoU37_FL36Seg,0.6875,0.575,2026-12-19
+seg_stdc1_s781,SEG,S-train,pass,,0.484,0.0419,mIoU37_FL36Seg,0.6033,1.244,2026-12-19
+ptq_int8_s781,OPT,S-run,pass,,,,mAP50_FL36_36cls,0.6397,0.005,2026-12-19
+tent_fl36c_s781,CL,S-train,pass,,2.4582,1.9907,mAP50_FL36C,0.3763,0.015,2026-12-19
+lora_r8_s781,OPT,S-train,pass,,1.6381,0.7446,mAP50_FL36C,0.6838,0.289,2026-12-19
+qlora_r8_s781,OPT,S-train,pass,,1.8977,0.7522,mAP50_FL36C,0.6811,0.294,2026-12-19
+peft_bitfit_s781,OPT,S-train,pass,,6.6623,1.2321,mAP50_FL36C,0.519,0.216,2026-12-19
+prune_l1_30_s781,OPT,S-train,pass,,0.8559,0.6812,mAP50_FL36_36cls,0.7508,0.276,2026-12-19
+qat_int8_s781,OPT,S-train,pass,,0.7063,0.6121,mAP50_FL36_36cls,0.7308,0.35,2026-12-19
+wm_acwm_10k_s781,WM,S-train,pass,,0.0829,0.064,rollout_skill_vs_copy,0.4509,0.027,2026-12-19
+wm_multisens_10k_s781,WM,S-train,pass,,0.1674,0.1288,rollout_skill_vs_copy,0.4073,0.03,2026-12-19
+wm_latent_s781,WM,S-train,pass,,22.3656,12.8318,rollout_skill_vs_copy,0.6409,1.167,2026-12-19
+wm_viddiff_s781,WM,S-train,pass,,0.011,0.0045,rollout_skill_vs_copy,0.4113,1.668,2026-12-19
+wm_plan_s781,WM,S-run,fail(below_min),0.12 < 0.2,,,goal_success,0.12,0.012,2026-12-19
+pol_flow_s781,POL,S-train,pass,,0.1353,0.0547,chunk_skill_vs_mean,0.8736,0.073,2026-12-19
+pol_consistency_s781,POL,S-train,pass,,0.0278,0.0139,chunk_skill_vs_mean,0.8125,0.103,2026-12-19
+base_fp32_s782,OPT,S-train,pass,,7.2932,0.9248,mAP50_FL36_36cls,0.5676,0.843,2026-12-19
+amp_fp16_s782,OPT,S-train,pass,,7.696,0.9143,mAP50_FL36_36cls,0.5825,0.592,2026-12-19
+student_s782,OPT,S-train,pass,,7.3856,0.8933,mAP50_FL36_36cls,0.6285,0.681,2026-12-19
+kd_res10_s782,OPT,S-train,pass,,13.5101,1.5916,mAP50_FL36_36cls,0.5908,0.892,2026-12-19
+dynscale_ms_s782,OPT,S-train,pass,,6.1397,0.9528,mAP50@608,0.5637,0.657,2026-12-19
+dr_rand_s782,CL,S-train,pass,,7.3586,0.9367,mAP50_FL36_36cls,0.5888,0.865,2026-12-19
+cl_a_fashion_s782,CL,S-train,pass,,35.9021,1.0878,mAP50_old10,0.4831,0.565,2026-12-19
+cl_b_ft_s782,CL,S-train,pass,,2.4457,0.8659,mAP50_FL36_36cls,0.4599,0.57,2026-12-19
+cl_b_ewc_s782,CL,S-train,pass,,2.5094,1.0541,mAP50_FL36_36cls,0.4368,0.652,2026-12-19
+cl_b_lwf_s782,CL,S-train,pass,,3.6489,1.8583,mAP50_FL36_36cls,0.4914,0.702,2026-12-19
+cl_b_er_s782,CL,S-train,pass,,2.4655,0.9125,mAP50_FL36_36cls,0.5297,0.569,2026-12-19
+p2x_pnn_s782,CL,S-train,pass,,13.1342,1.3361,mAP50_FL36_36cls,0.3474,0.779,2026-12-19
+p2x_shared_s782,HET,S-train,pass,,8.2797,0.6258,mAP50_FL36_36cls,0.6371,0.919,2026-12-19
+seg_fastscnn_s782,SEG,S-train,pass,,0.3247,0.0825,mIoU37_FL36Seg,0.7078,0.574,2026-12-19
+seg_stdc1_s782,SEG,S-train,pass,,0.4749,0.0421,mIoU37_FL36Seg,0.6909,1.245,2026-12-19
+ptq_int8_s782,OPT,S-run,pass,,,,mAP50_FL36_36cls,0.5666,0.005,2026-12-19
+tent_fl36c_s782,CL,S-train,pass,,2.4125,1.9729,mAP50_FL36C,0.2458,0.015,2026-12-19
+lora_r8_s782,OPT,S-train,pass,,6.2037,0.8306,mAP50_FL36C,0.6039,0.289,2026-12-19
+qlora_r8_s782,OPT,S-train,fail(below_min),0.0 < 0.01,6.2423,5.5008,mAP50_FL36C,0.0,0.291,2026-12-19
+peft_bitfit_s782,OPT,S-train,pass,,6.8071,1.3043,mAP50_FL36C,0.4676,0.215,2026-12-19
+prune_l1_30_s782,OPT,S-train,pass,,0.9326,0.7225,mAP50_FL36_36cls,0.6902,0.276,2026-12-19
+qat_int8_s782,OPT,S-train,pass,,0.7727,0.672,mAP50_FL36_36cls,0.6732,0.349,2026-12-19
+wm_acwm_10k_s782,WM,S-train,pass,,0.0811,0.0639,rollout_skill_vs_copy,0.4467,0.028,2026-12-19
+wm_multisens_10k_s782,WM,S-train,pass,,0.168,0.1285,rollout_skill_vs_copy,0.4051,0.029,2026-12-19
+wm_latent_s782,WM,S-train,pass,,21.97,12.9199,rollout_skill_vs_copy,0.6269,1.167,2026-12-19
+wm_viddiff_s782,WM,S-train,pass,,0.0113,0.0036,rollout_skill_vs_copy,0.4468,1.668,2026-12-20
+wm_plan_s782,WM,S-run,fail(below_min),0.16 < 0.2,,,goal_success,0.16,0.012,2026-12-20
+pol_flow_s782,POL,S-train,pass,,0.1352,0.0542,chunk_skill_vs_mean,0.8861,0.074,2026-12-20
+pol_consistency_s782,POL,S-train,pass,,0.0293,0.0147,chunk_skill_vs_mean,0.8189,0.102,2026-12-20

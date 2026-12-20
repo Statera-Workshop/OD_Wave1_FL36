@@ -289,11 +289,19 @@ def m_dann(ctx, job):
         print(f"epoch {ep:02d}/{a.epochs} det {tot / max(n, 1):.4f} ETA {(time.time() - t0) / ep * (a.epochs - ep) / 60:.0f} min",
               flush=True)
     h.remove()
+    # v2 (2026-12-18): BN statistics per domain. v1 re-estimated BN on the source only and evaluated the target with
+    # them (FL36-C mAP50 0.000 for every seed): the target needs its own statistics, as in AdaBN. The target images
+    # are unlabelled, so this uses no target labels.
     ctx.precise_bn(model, src)
-    D.save(job, model, method="dann")
+    D.save(job, model, method="dann", bn="source")
     clean = ctx.evaluate(model, tag="FL36")["summary"]["mAP"]
-    c = ctx.evaluate(model, root=P.FL36C, tag="FL36-C")["summary"]["mAP"]
-    job.extra(map50_fl36_clean=clean, note="loss logged = detection loss on the labelled source")
+    c_src = ctx.evaluate(model, root=P.FL36C, tag="FL36-C source BN")["summary"]["mAP"]
+    ctx.precise_bn(model, tgt)
+    D.save(job, model, fname="model_targetBN.pth", method="dann", bn="target")
+    c = ctx.evaluate(model, root=P.FL36C, tag="FL36-C target BN")["summary"]["mAP"]
+    job.extra(map50_fl36_clean=clean, map50_fl36c_source_bn=c_src, map50_fl36c_target_bn=c,
+              note="loss logged = detection loss on the labelled source; reference without DANN: base + target BN "
+                   "(AdaBN) = tent job map50_fl36c_bn_adapt")
     return c
 
 
