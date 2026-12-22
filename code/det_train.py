@@ -83,6 +83,8 @@ def parse():
     p.add_argument("--prune-ratio", type=float, default=0.3)
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--alpha", type=float, default=16)
+    p.add_argument("--base-quant", default="int4ch", choices=["int4ch", "nf4"],
+                   help="qlora frozen-base quantisation: int4ch (v1, per output channel) or nf4 (v2, blocks of 64)")
     p.add_argument("--ewc-lambda", type=float, default=0.01)
     p.add_argument("--ewc-images", type=int, default=256)
     p.add_argument("--lwf-lambda", type=float, default=1.0)
@@ -426,11 +428,12 @@ def m_peft(ctx, job, kind):
         params = peft_conv.apply_bitfit(model)
         n = 0
     else:
-        n, params = peft_conv.apply_lora(model, a.rank, a.alpha, base_bits=4 if kind == "qlora" else None)
+        n, params = peft_conv.apply_lora(model, a.rank, a.alpha, base_bits=(("nf4" if a.base_quant == "nf4" else 4) if kind == "qlora" else None))
         model.to(ctx.dev)
     if kind == "qlora":
         zs4 = ctx.evaluate(model, root=P.FL36C, tag="FL36-C 4-bit base")["summary"]["mAP"]
-        job.extra(map50_fl36c_4bit_base=zs4)
+        job.extra(map50_fl36c_4bit_base=zs4, base_quant=a.base_quant,
+                  map50_fl36_4bit_base_clean=ctx.evaluate(model, tag="FL36 clean 4-bit base")["summary"]["mAP"])
     ntr = sum(p.numel() for p in params)
     job.extra(map50_fl36c_zero_shot=zs, map50_fl36_clean_before=clean0, lora_layers=n, trainable=ntr,
               trainable_pct=round(100 * ntr / total, 3))

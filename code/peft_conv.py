@@ -5,10 +5,32 @@ LoRA for a k x k convolution (as in loralib's ConvLoRA idea): delta(x) = B(A(x))
 A = Conv2d(in, r, k, same stride / padding), B = Conv2d(r, out, 1), B initialised to zero, so training starts
 from the base model exactly. Applied to every nn.Conv2d (backbone, heads); the DCN and transposed convolutions
 stay frozen. QLoRA here = the frozen base weights are replaced by simulated 4-bit (symmetric, per output channel)
-weights before LoRA is added; it is not the NF4 / double-quantisation of the QLoRA paper (recorded as such).
+weights before LoRA is added (v1, 'int4ch'), or - v2, --base-quant nf4 - simulated NF4 in blocks of 64 as in the
+QLoRA paper (no double quantisation of the scales).
 """
 
 import math
+
+NF4 = (-1.0, -0.6961928009986877, -0.5250730514526367, -0.39491748809814453, -0.28444138169288635,
+       -0.18477343022823334, -0.09105003625154495, 0.0, 0.07958029955625534, 0.16093020141124725,
+       0.24611230194568634, 0.33791524171829224, 0.44070982933044434, 0.5626170039176941, 0.7229568362236023, 1.0)
+
+
+def fq_nf4(w, block=64):
+    """Simulated NF4 as in QLoRA (Dettmers et al. 2023): blocks of 64 consecutive weights, absmax scale per block,
+    nearest of the 16 NormalFloat-4 levels. No double quantisation of the scales (kept in fp32)."""
+    flat = w.detach().reshape(-1).float()
+    n = flat.numel()
+    pad = (-n) % block
+    x = torch.cat([flat, flat.new_zeros(pad)]).view(-1, block)
+    s = x.abs().amax(1, keepdim=True).clamp(min=1e-12)
+    lv = torch.tensor(NF4, device=w.device)
+    q = lv[((x / s).unsqueeze(-1) - lv).abs().argmin(-1)] * s
+    return q.reshape(-1)[:n].view_as(w).to(w.dtype)
+
+
+def _q(w, base_bits, axis):
+    return fq_nf4(w) if base_bits == "nf4" else fq_weight(w, base_bits, axis)
 
 import torch
 import torch.nn as nn
@@ -43,7 +65,7 @@ def apply_lora(model, r=8, alpha=16, base_bits=None):
             if isinstance(child, nn.Conv2d) and child.groups == 1:
                 if base_bits:
                     with torch.no_grad():
-                        child.weight.copy_(fq_weight(child.weight, base_bits, 0))
+                        child.weight.copy_(_q(child.weight, base_bits, 0))
                 setattr(mod, name, LoRAConv2d(child, r, alpha))
                 n += 1
             else:
@@ -53,10 +75,10 @@ def apply_lora(model, r=8, alpha=16, base_bits=None):
         for m in model.modules():
             if type(m).__name__ == "DCN":
                 with torch.no_grad():
-                    m.weight.copy_(fq_weight(m.weight, base_bits, 0))
+                    m.weight.copy_(_q(m.weight, base_bits, 0))
             elif isinstance(m, nn.ConvTranspose2d):
                 with torch.no_grad():
-                    m.weight.copy_(fq_weight(m.weight, base_bits, 1))
+                    m.weight.copy_(_q(m.weight, base_bits, 1))
     trainable = [p for n_, p in model.named_parameters() if ".A." in n_ or ".B." in n_]
     for p in trainable:
         p.requires_grad_(True)
