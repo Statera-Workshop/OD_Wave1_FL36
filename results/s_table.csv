@@ -335,3 +335,156 @@ w3v2_fleet_s778,CL,S-train,pass,,0.0242,0.01,acc_mean_4_domains,0.9007,0.105,202
 w3v2_multitask_s779,POLICY,S-train,fail(below_min),-0.0614 < 0.0,1.1033,0.8739,min_task_skill,-0.0614,0.122,2026-12-23
 w3v2_fleet_s779,CL,S-train,pass,,0.0225,0.0105,acc_mean_4_domains,0.8988,0.104,2026-12-23
 w3v2_multitask_s780,POLICY,S-train,fail(below_min),-0.0717 < 0.0,1.0986,0.8718,min_task_skill,-0.0717,0.12,2026-12-23
+w3v2_fleet_s780,CL,S-train,pass,,0.0225,0.0102,acc_mean_4_domains,0.8945,0.104,2026-12-23
+w3v2_adafuse,FUSION,S-train,fail(not_converging),last10/first10=0.806 > 0.8,0.2972,0.2396,occ_iou_fused,0.9362,0.667,2026-12-23
+w3v2_sensconf_s778,FUSION,S-train,fail(not_converging),last10/first10=0.813 > 0.8,0.3065,0.249,auroc_corrupt_sensor_min,1.0,0.334,2026-12-23
+w3v2_adafuse_s778,FUSION,S-train,fail(not_converging),last10/first10=0.816 > 0.8,0.2935,0.2394,occ_iou_fused,0.9133,0.667,2026-12-23
+w3v2_sensconf_s779,FUSION,S-train,fail(not_converging),last10/first10=0.825 > 0.8,0.3007,0.2481,auroc_corrupt_sensor_min,0.997,0.334,2026-12-23
+w3v2_adafuse_s779,FUSION,S-train,fail(not_converging),last10/first10=0.817 > 0.8,0.2916,0.2383,occ_iou_fused,0.9193,0.667,2026-12-23
+w3v2_sensconf_s780,FUSION,S-train,fail(not_converging),last10/first10=0.823 > 0.8,0.3029,0.2494,auroc_corrupt_sensor_min,1.0,0.334,2026-12-23
+w3v2_adafuse_s780,FUSION,S-train,fail(not_converging),last10/first10=0.819 > 0.8,0.2935,0.2403,occ_iou_fused,0.9278,0.667,2026-12-23
+w3_adafuse_s781,FUSION,S-train,fail(not_converging),last10/first10=0.828 > 0.8,0.2894,0.2397,occ_iou_fused,0.9238,0.667,2026-12-23
+w3_hier_s781,POLICY,S-train,pass,,0.0997,0.0379,chunk_skill_vs_mean,0.8023,0.083,2026-12-23
+w3_uncert_s781,POLICY,S-train,pass,,0.152,0.0756,auroc_ood_by_uncertainty,0.9948,0.212,2026-12-23
+w3_multitask_s781,POLICY,S-train,fail(below_min),-0.0609 < 0.0,1.1053,0.871,min_task_skill,-0.0609,0.12,2026-12-23
+w3_fleet_s781,CL,S-train,pass,,0.0256,0.0104,acc_mean_4_domains,0.6795,0.104,2026-12-23
+w3_sensconf_s782,FUSION,S-train,fail(not_converging),last10/first10=0.803 > 0.8,0.3098,0.2488,auroc_corrupt_sensor_min,1.0,0.334,2026-12-23
+w3_adafuse_s782,FUSION,S-train,fail(not_converging),last10/first10=0.834 > 0.8,0.2858,0.2383,occ_iou_fused,0.9289,0.667,2026-12-23
+w3_hier_s782,POLICY,S-train,pass,,0.0995,0.0376,chunk_skill_vs_mean,0.7651,0.081,2026-12-23
+w3_uncert_s782,POLICY,S-train,pass,,0.1521,0.0755,auroc_ood_by_uncertainty,0.9955,0.21,2026-12-23
+w3_multitask_s782,POLICY,S-train,fail(below_min),-0.0771 < 0.0,1.1066,0.8745,min_task_skill,-0.0771,0.12,2026-12-23
+w3_fleet_s782,CL,S-train,fail(below_min),0.6848500000000001 < 0.6936,0.0247,0.0107,acc_mean_4_domains,0.6849,0.104,2026-12-23
+w3_sensconf_s783,FUSION,S-train,fail(not_converging),last10/first10=0.810 > 0.8,0.3094,0.2507,auroc_corrupt_sensor_min,1.0,0.334,2026-12-23
+w3v3_sensconf,FUSION,S-train,pass,,0.5269,0.2733,auroc_corrupt_sensor_min,1.0,0.025,2026-12-23
+w3v3_adafuse,FUSION,S-train,pass,,0.5761,0.262,occ_iou_fused,0.919,0.049,2026-12-23
+w3v3_multitask,POLICY,S-train,pass,,0.4574,0.1869,min_task_skill,0.8679,0.123,2026-12-23
+w3v3_sensconf_s778,FUSION,S-train,pass,,0.5136,0.2766,auroc_corrupt_sensor_min,1.0,0.025,2026-12-23
+w3v3_adafuse_s778,FUSION,S-train,pass,,0.5601,0.2642,occ_iou_fused,0.8939,0.049,2026-12-23
+w3v3_multitask_s778,POLICY,S-train,pass,,0.4587,0.185,min_task_skill,0.8525,0.119,2026-12-23
+w3v3_sensconf_s779,FUSION,S-train,pass,,0.537,0.2706,auroc_corrupt_sensor_min,1.0,0.024,2026-12-23
+w3v3_adafuse_s779,FUSION,S-train,pass,,0.5419,0.264,occ_iou_fused,0.904,0.044,2026-12-23
+w3v3_multitask_s779,POLICY,S-train,pass,,0.4571,0.1817,min_task_skill,0.8701,0.123,2026-12-23
+w3v3_sensconf_s780,FUSION,S-train,pass,,0.5424,0.2754,auroc_corrupt_sensor_min,1.0,0.023,2026-12-23
+w3v3_adafuse_s780,FUSION,S-train,pass,,0.5617,0.2682,occ_iou_fused,0.9075,0.041,2026-12-23
+w3v3_multitask_s780,POLICY,S-train,pass,,0.4555,0.1907,min_task_skill,0.8295,0.122,2026-12-23
+w3_adafuse_s783,FUSION,S-train,fail(not_converging),last10/first10=0.819 > 0.8,0.2926,0.2396,occ_iou_fused,0.9156,0.667,2026-12-23
+w4_sflow,FLOW,S-train,fail(not_converging),last10/first10=0.841 > 0.8,0.3675,0.3091,chamfer_improvement,0.2154,0.075,2026-12-23
+w4_nerf,NVS,S-train,pass,,0.016,0.0062,psnr_test_mean,20.1731,0.177,2026-12-23
+vlm_edge_smolvlm,VLM,S-infer,pass,,,,exist_acc_FL36,0.6367,0.103,2026-12-23
+vlm_edge_smolvlm_sp,VLM,S-infer,pass,,,,left_right_acc_FL36,0.5734,0.038,2026-12-23
+w4_sflow_s778,FLOW,S-train,fail(not_converging),last10/first10=0.836 > 0.8,0.3737,0.3123,chamfer_improvement,0.2124,0.075,2026-12-23
+w4_nerf_s778,NVS,S-train,pass,,0.016,0.0064,psnr_test_mean,21.1275,0.176,2026-12-23
+w4_sflow_s779,FLOW,S-train,fail(not_converging),last10/first10=0.837 > 0.8,0.3755,0.3143,chamfer_improvement,0.2095,0.075,2026-12-23
+w4_nerf_s779,NVS,S-train,pass,,0.0159,0.0064,psnr_test_mean,21.5394,0.176,2026-12-23
+w4_sflow_s780,FLOW,S-train,fail(not_converging),last10/first10=0.835 > 0.8,0.3734,0.3118,chamfer_improvement,0.211,0.075,2026-12-23
+w4_nerf_s780,NVS,S-train,pass,,0.0161,0.0061,psnr_test_mean,20.3568,0.177,2026-12-23
+w4_sflow_s781,FLOW,S-train,fail(not_converging),last10/first10=0.845 > 0.8,0.366,0.3093,chamfer_improvement,0.2106,0.075,2026-12-23
+w4_nerf_s781,NVS,S-train,pass,,0.0161,0.0065,psnr_test_mean,20.9416,0.176,2026-12-23
+w4_sflow_s782,FLOW,S-train,fail(not_converging),last10/first10=0.834 > 0.8,0.3694,0.308,chamfer_improvement,0.2236,0.075,2026-12-23
+w4_nerf_s782,NVS,S-train,pass,,0.0159,0.0063,psnr_test_mean,21.1051,0.176,2026-12-23
+w3_hier_s783,POLICY,S-train,pass,,0.0998,0.038,chunk_skill_vs_mean,0.8023,0.082,2026-12-23
+w3_uncert_s783,POLICY,S-train,pass,,0.1525,0.0758,auroc_ood_by_uncertainty,0.9958,0.215,2026-12-23
+w3_multitask_s783,POLICY,S-train,fail(below_min),-0.0611 < 0.0,1.1032,0.8744,min_task_skill,-0.0611,0.123,2026-12-23
+w3_fleet_s783,CL,S-train,fail(below_min),0.70785 < 0.7243,0.0245,0.0099,acc_mean_4_domains,0.7078,0.104,2026-12-23
+w3_sensconf_s784,FUSION,S-train,fail(not_converging),last10/first10=0.819 > 0.8,0.3041,0.249,auroc_corrupt_sensor_min,1.0,0.334,2026-12-23
+w3_adafuse_s784,FUSION,S-train,fail(not_converging),last10/first10=0.843 > 0.8,0.2845,0.2398,occ_iou_fused,0.9046,0.667,2026-12-23
+w3_hier_s784,POLICY,S-train,pass,,0.0997,0.038,chunk_skill_vs_mean,0.7721,0.081,2026-12-23
+w3_uncert_s784,POLICY,S-train,pass,,0.1522,0.076,auroc_ood_by_uncertainty,0.9945,0.213,2026-12-23
+w3_multitask_s784,POLICY,S-train,fail(below_min),-0.0639 < 0.0,1.0997,0.8711,min_task_skill,-0.0639,0.119,2026-12-23
+w3_fleet_s784,CL,S-train,fail(below_min),0.6859 < 0.694,0.0247,0.0116,acc_mean_4_domains,0.6859,0.104,2026-12-23
+w3v3_sensconf_s781,FUSION,S-train,pass,,0.5665,0.2766,auroc_corrupt_sensor_min,1.0,0.022,2026-12-24
+w3v3_adafuse_s781,FUSION,S-train,pass,,0.5425,0.26,occ_iou_fused,0.9107,0.043,2026-12-24
+w3v3_multitask_s781,POLICY,S-train,pass,,0.4541,0.1845,min_task_skill,0.83,0.12,2026-12-24
+w3v3_sensconf_s782,FUSION,S-train,pass,,0.553,0.2813,auroc_corrupt_sensor_min,1.0,0.025,2026-12-24
+w3v3_adafuse_s782,FUSION,S-train,pass,,0.543,0.2605,occ_iou_fused,0.9139,0.045,2026-12-24
+w3v3_multitask_s782,POLICY,S-train,pass,,0.4637,0.188,min_task_skill,0.844,0.122,2026-12-24
+w3v3_sensconf_s783,FUSION,S-train,pass,,0.5685,0.2775,auroc_corrupt_sensor_min,1.0,0.024,2026-12-24
+w3v3_adafuse_s783,FUSION,S-train,pass,,0.5376,0.262,occ_iou_fused,0.8947,0.045,2026-12-24
+w3v3_multitask_s783,POLICY,S-train,pass,,0.4566,0.1869,min_task_skill,0.8596,0.121,2026-12-24
+w3v3_sensconf_s784,FUSION,S-train,pass,,0.5352,0.2737,auroc_corrupt_sensor_min,1.0,0.024,2026-12-24
+w3v3_adafuse_s784,FUSION,S-train,pass,,0.5296,0.2614,occ_iou_fused,0.8847,0.045,2026-12-24
+w3v3_multitask_s784,POLICY,S-train,pass,,0.4606,0.1851,min_task_skill,0.8609,0.119,2026-12-24
+w3v3_sensconf_s785,FUSION,S-train,pass,,0.5278,0.2773,auroc_corrupt_sensor_min,1.0,0.024,2026-12-24
+w3v3_adafuse_s785,FUSION,S-train,pass,,0.5181,0.261,occ_iou_fused,0.9185,0.045,2026-12-24
+w3v3_multitask_s785,POLICY,S-train,pass,,0.4542,0.1848,min_task_skill,0.8711,0.123,2026-12-24
+w3v3_sensconf_s786,FUSION,S-train,pass,,0.5274,0.2695,auroc_corrupt_sensor_min,1.0,0.021,2026-12-24
+w3v3_adafuse_s786,FUSION,S-train,pass,,0.5621,0.2573,occ_iou_fused,0.9135,0.04,2026-12-24
+w3v3_multitask_s786,POLICY,S-train,pass,,0.4556,0.1865,min_task_skill,0.8262,0.12,2026-12-24
+w3v3_sensconf_s787,FUSION,S-train,pass,,0.5366,0.2768,auroc_corrupt_sensor_min,1.0,0.021,2026-12-24
+w3v3_adafuse_s787,FUSION,S-train,pass,,0.5683,0.2655,occ_iou_fused,0.9304,0.041,2026-12-24
+w3v3_multitask_s787,POLICY,S-train,pass,,0.4572,0.1878,min_task_skill,0.8321,0.118,2026-12-24
+w3v3_sensconf_s788,FUSION,S-train,pass,,0.532,0.2735,auroc_corrupt_sensor_min,1.0,0.02,2026-12-24
+w3v3_adafuse_s788,FUSION,S-train,pass,,0.5475,0.2615,occ_iou_fused,0.9015,0.041,2026-12-24
+w3v3_multitask_s788,POLICY,S-train,pass,,0.4577,0.1828,min_task_skill,0.8471,0.122,2026-12-24
+w4_nerf_s783,NVS,S-train,pass,,0.0158,0.0063,psnr_test_mean,21.0701,0.178,2026-12-24
+w4_nerf_s784,NVS,S-train,pass,,0.016,0.0062,psnr_test_mean,21.0799,0.179,2026-12-24
+w4_nerf_s785,NVS,S-train,pass,,0.0162,0.0064,psnr_test_mean,20.8856,0.178,2026-12-24
+w4_nerf_s786,NVS,S-train,pass,,0.0159,0.0065,psnr_test_mean,21.2851,0.178,2026-12-24
+w4_nerf_s787,NVS,S-train,pass,,0.016,0.0062,psnr_test_mean,21.2575,0.178,2026-12-24
+w4_nerf_s788,NVS,S-train,pass,,0.0159,0.0064,psnr_test_mean,21.3883,0.178,2026-12-24
+base_fp32_s785,OPT,S-train,pass,,7.5765,1.0395,mAP50_FL36_36cls,0.4499,0.866,2026-12-24
+amp_fp16_s785,OPT,S-train,pass,,7.9332,0.9376,mAP50_FL36_36cls,0.5475,0.605,2026-12-24
+student_s785,OPT,S-train,pass,,7.9701,0.8905,mAP50_FL36_36cls,0.6363,0.694,2026-12-24
+kd_res10_s785,OPT,S-train,pass,,13.2867,1.6293,mAP50_FL36_36cls,0.5643,0.905,2026-12-24
+dynscale_ms_s785,OPT,S-train,pass,,6.3969,1.005,mAP50@608,0.5263,0.663,2026-12-24
+dr_rand_s785,CL,S-train,pass,,7.4843,1.0147,mAP50_FL36_36cls,0.4989,0.876,2026-12-24
+cl_a_fashion_s785,CL,S-train,pass,,37.8943,1.078,mAP50_old10,0.3874,0.573,2026-12-24
+cl_b_ft_s785,CL,S-train,pass,,2.3004,0.9072,mAP50_FL36_36cls,0.4459,0.576,2026-12-24
+cl_b_ewc_s785,CL,S-train,pass,,2.38,1.0548,mAP50_FL36_36cls,0.4328,0.66,2026-12-25
+cl_b_lwf_s785,CL,S-train,pass,,3.5092,1.9267,mAP50_FL36_36cls,0.4021,0.711,2026-12-25
+cl_b_er_s785,CL,S-train,pass,,2.3156,0.9324,mAP50_FL36_36cls,0.5255,0.577,2026-12-25
+p2x_pnn_s785,CL,S-train,pass,,14.3019,1.4325,mAP50_FL36_36cls,0.2544,0.79,2026-12-25
+p2x_shared_s785,HET,S-train,pass,,8.2316,0.6394,mAP50_FL36_36cls,0.621,0.929,2026-12-25
+seg_fastscnn_s785,SEG,S-train,pass,,0.3267,0.0819,mIoU37_FL36Seg,0.6983,0.575,2026-12-25
+seg_stdc1_s785,SEG,S-train,pass,,0.4963,0.0419,mIoU37_FL36Seg,0.7089,1.245,2026-12-25
+ptq_int8_s785,OPT,S-run,pass,,,,mAP50_FL36_36cls,0.4492,0.005,2026-12-25
+tent_fl36c_s785,CL,S-train,pass,,2.7083,1.8405,mAP50_FL36C,0.1554,0.015,2026-12-25
+lora_r8_s785,OPT,S-train,pass,,2.1557,0.8961,mAP50_FL36C,0.514,0.294,2026-12-25
+qlora_r8_s785,OPT,S-train,pass,,1.8209,0.9039,mAP50_FL36C,0.5087,0.301,2026-12-25
+peft_bitfit_s785,OPT,S-train,fail(below_min),1.0355331485058142e-05 < 0.01,6.5488,5.4362,mAP50_FL36C,0.0,0.218,2026-12-25
+prune_l1_30_s785,OPT,S-train,pass,,1.0045,0.7927,mAP50_FL36_36cls,0.6526,0.28,2026-12-25
+qat_int8_s785,OPT,S-train,pass,,0.8686,0.7694,mAP50_FL36_36cls,0.5547,0.356,2026-12-25
+wm_acwm_10k_s785,WM,S-train,pass,,0.0816,0.0637,rollout_skill_vs_copy,0.4623,0.027,2026-12-25
+wm_multisens_10k_s785,WM,S-train,pass,,0.1684,0.1287,rollout_skill_vs_copy,0.4291,0.029,2026-12-25
+wm_latent_s785,WM,S-train,pass,,21.8887,12.8042,rollout_skill_vs_copy,0.635,1.167,2026-12-25
+wm_viddiff_s785,WM,S-train,pass,,0.011,0.0037,rollout_skill_vs_copy,0.4627,1.668,2026-12-25
+wm_plan_s785,WM,S-run,pass,,,,goal_success,0.34,0.01,2026-12-25
+pol_flow_s785,POL,S-train,pass,,0.1346,0.0557,chunk_skill_vs_mean,0.8745,0.071,2026-12-25
+pol_consistency_s785,POL,S-train,pass,,0.0294,0.0151,chunk_skill_vs_mean,0.8104,0.102,2026-12-25
+base_fp32_s786,OPT,S-train,pass,,7.8029,0.8605,mAP50_FL36_36cls,0.6096,0.858,2026-12-25
+amp_fp16_s786,OPT,S-train,pass,,8.1549,0.879,mAP50_FL36_36cls,0.6044,0.602,2026-12-25
+student_s786,OPT,S-train,pass,,8.5268,0.8682,mAP50_FL36_36cls,0.6384,0.693,2026-12-25
+kd_res10_s786,OPT,S-train,pass,,13.7554,1.5975,mAP50_FL36_36cls,0.5997,0.908,2026-12-25
+dynscale_ms_s786,OPT,S-train,pass,,6.4842,0.9372,mAP50@608,0.5739,0.662,2026-12-25
+dr_rand_s786,CL,S-train,pass,,7.8499,0.9506,mAP50_FL36_36cls,0.5655,0.877,2026-12-25
+cl_a_fashion_s786,CL,S-train,pass,,38.3624,1.0752,mAP50_old10,0.4399,0.571,2026-12-25
+cl_b_ft_s786,CL,S-train,pass,,2.3522,0.9045,mAP50_FL36_36cls,0.4154,0.574,2026-12-25
+cl_b_ewc_s786,CL,S-train,pass,,2.4213,1.0632,mAP50_FL36_36cls,0.4154,0.655,2026-12-25
+cl_b_lwf_s786,CL,S-train,pass,,3.5701,1.8833,mAP50_FL36_36cls,0.4441,0.705,2026-12-25
+cl_b_er_s786,CL,S-train,pass,,2.3576,0.8814,mAP50_FL36_36cls,0.576,0.575,2026-12-25
+p2x_pnn_s786,CL,S-train,pass,,13.7409,1.4121,mAP50_FL36_36cls,0.2674,0.787,2026-12-25
+p2x_shared_s786,HET,S-train,pass,,8.207,0.6378,mAP50_FL36_36cls,0.6047,0.924,2026-12-25
+seg_fastscnn_s786,SEG,S-train,pass,,0.3222,0.0823,mIoU37_FL36Seg,0.7163,0.575,2026-12-25
+seg_stdc1_s786,SEG,S-train,pass,,0.4917,0.0408,mIoU37_FL36Seg,0.6664,1.245,2026-12-25
+ptq_int8_s786,OPT,S-run,pass,,,,mAP50_FL36_36cls,0.6059,0.005,2026-12-25
+tent_fl36c_s786,CL,S-train,pass,,2.5193,2.1183,mAP50_FL36C,0.3808,0.015,2026-12-25
+lora_r8_s786,OPT,S-train,pass,,3.0118,0.7445,mAP50_FL36C,0.6747,0.292,2026-12-25
+qlora_r8_s786,OPT,S-train,pass,,3.1946,0.7541,mAP50_FL36C,0.6748,0.3,2026-12-25
+peft_bitfit_s786,OPT,S-train,pass,,7.193,1.382,mAP50_FL36C,0.4994,0.217,2026-12-25
+prune_l1_30_s786,OPT,S-train,pass,,0.8504,0.6797,mAP50_FL36_36cls,0.7294,0.279,2026-12-25
+qat_int8_s786,OPT,S-train,pass,,0.7051,0.6134,mAP50_FL36_36cls,0.7196,0.354,2026-12-25
+wm_acwm_10k_s786,WM,S-train,pass,,0.0828,0.0636,rollout_skill_vs_copy,0.4412,0.028,2026-12-25
+wm_multisens_10k_s786,WM,S-train,pass,,0.1689,0.1283,rollout_skill_vs_copy,0.4393,0.029,2026-12-25
+wm_latent_s786,WM,S-train,pass,,25.7449,13.0251,rollout_skill_vs_copy,0.6347,1.167,2026-12-26
+wm_viddiff_s786,WM,S-train,pass,,0.0111,0.0035,rollout_skill_vs_copy,0.4307,1.668,2026-12-26
+wm_plan_s786,WM,S-run,fail(below_min),0.18 < 0.2,,,goal_success,0.18,0.011,2026-12-26
+pol_flow_s786,POL,S-train,pass,,0.1343,0.0547,chunk_skill_vs_mean,0.8702,0.072,2026-12-26
+pol_consistency_s786,POL,S-train,pass,,0.0293,0.0136,chunk_skill_vs_mean,0.8433,0.103,2026-12-26
+base_fp32_s787,OPT,S-train,pass,,7.6353,0.9211,mAP50_FL36_36cls,0.588,0.855,2026-12-26
+amp_fp16_s787,OPT,S-train,pass,,7.9617,0.8956,mAP50_FL36_36cls,0.6181,0.6,2026-12-26
+student_s787,OPT,S-train,pass,,7.8429,0.9125,mAP50_FL36_36cls,0.5929,0.688,2026-12-26
+kd_res10_s787,OPT,S-train,pass,,13.2952,1.6395,mAP50_FL36_36cls,0.5768,0.899,2026-12-26
+dynscale_ms_s787,OPT,S-train,pass,,6.566,0.9557,mAP50@608,0.5652,0.659,2026-12-26
+dr_rand_s787,CL,S-train,pass,,7.6884,0.9491,mAP50_FL36_36cls,0.5775,0.87,2026-12-26
+cl_a_fashion_s787,CL,S-train,pass,,35.0352,1.1278,mAP50_old10,0.3554,0.572,2026-12-26
+cl_b_ft_s787,CL,S-train,pass,,2.328,0.9303,mAP50_FL36_36cls,0.4474,0.577,2026-12-26
